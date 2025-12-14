@@ -1,0 +1,66 @@
+@if (book) {
+
+  <div class="detail-container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <button mat-stroked-button color="primary" (click)="goBack()">Back</button>
+      <h1>{{ book.title }}</h1>
+    </div>
+
+    <!-- COVER -->
+    @if (coverUrl) {
+      <div class="cover">
+        <img [src]="coverUrl" [alt]="book.title" />
+      </div>
+    }
+
+    <!-- TOGGLE BUTTON -->
+    <div class="toggle">
+      <button mat-raised-button color="accent" (click)="toggleDetails()">
+        {{ showDetails ? 'Hide details' : 'Show details' }}
+      </button>
+    </div>
+
+    <!-- DETAILS -->
+    @if (showDetails) {
+      <mat-tab-group class="tabs">
+
+        <mat-tab label="Description">
+          <div class="tab-content">
+            <p>{{ description }}</p>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Subjects">
+          <div class="tab-content">
+            @if (book.subjects?.length) {
+              <ul>
+                @for (s of book.subjects; track s) {
+                  <li>{{ s }}</li>
+                }
+              </ul>
+            } @else {
+              <p>No subjects available.</p>
+            }
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Extra info">
+          <div class="tab-content">
+            <p><strong>First published:</strong> {{ book.first_publish_date }}</p>
+            <p><strong>Rating (invented):</strong> 4.5 ★</p>
+            <p><strong>Pages (invented):</strong> 352</p>
+          </div>
+        </mat-tab>
+
+      </mat-tab-group>
+    }
+
+  </div>
+
+} @else {
+  <div class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+}

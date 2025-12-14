@@ -1,0 +1,57 @@
+<div class="container">
+
+  <div class="toolbar">
+    <h2>Books</h2>
+    <span class="spacer"></span>
+
+    <button mat-stroked-button
+            (click)="setView('cards')"
+            [disabled]="viewMode === 'cards'">
+      Cards
+    </button>
+
+    <button mat-stroked-button
+            (click)="setView('table')"
+            [disabled]="viewMode === 'table'">
+      Table
+    </button>
+  </div>
+
+  @if (loading) {
+    <div class="center">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else {
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    } @else {
+
+      <div [@fadeInList]>
+
+        @if (viewMode === 'cards') {
+
+          <div class="cards-grid">
+            @for (book of books; track book.key) {
+              <app-book-card
+                [book]="book"
+                (cardClick)="goToDetail(book.key)">
+              </app-book-card>
+            }
+          </div>
+
+        } @else {
+
+          <app-book-grid
+            [books]="books"
+            (rowClick)="goToDetail($event)">
+          </app-book-grid>
+
+        }
+
+      </div>
+
+    }
+  }
+
+</div>

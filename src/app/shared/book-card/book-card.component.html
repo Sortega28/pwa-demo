@@ -1,0 +1,5 @@
+<mat-card class="book-card" (click)="onClick()">
+  <img mat-card-image [src]="coverUrl" [alt]="book.title">
+  <mat-card-title>{{ book.title }}</mat-card-title>
+  <mat-card-subtitle>{{ book.author_name?.[0] || 'Unknown author' }}</mat-card-subtitle>
+</mat-card>
